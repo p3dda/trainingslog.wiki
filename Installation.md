@@ -54,3 +54,5 @@ GRANT ALL PRIVILEGES ON `trainingslog`.* TO 'tl_user'@'localhost' IDENTIFIED BY 
     `python manage.py syncdb`
 
 7. Open your web browser and point it to your trainingslog URL. You should see a login form. Login with your superuser credentials defined in step 6 and proceed with the initial configuration.
+
+TODO: Garmin API Key, Facebook API Key
