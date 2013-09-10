@@ -1,7 +1,7 @@
 ## Debian Wheezy 
 
 1. Install Dependencies:  
-    `apt-get install git python-django apache2 libapache2-mod-wsgi mysql-server python-mysqldb`
+    `apt-get install git python-django apache2 libapache2-mod-wsgi mysql-server python-dateutil python-mysqldb`
 2. Fetch trainingslog sources  
     `git clone https://github.com/p3dda/trainingslog.git`
 3. Update settings.py config file:
@@ -24,10 +24,32 @@ DATABASES = {
     }
 }
 ```
-    * Create mysql database and user:
+4. Create mysql database and user:
 ```
 CREATE DATABASE `trainingslog`;
 GRANT ALL PRIVILEGES ON `trainingslog`.* TO 'tl_user'@'localhost' IDENTIFIED BY 'tl_pw';
+```
+5. Apache configuration:
+```
+<VirtualHost *:80>
+	ServerAdmin webmaster@localhost
+
+
+	Alias /robots.txt /home/trainingslog/trainingslog/static/robots.txt
+	Alias /favicon.ico /home/trainingslog/trainingslog/static/favicon.ico
+
+	AliasMatch ^/([^/]*\.css) /home/trainingslog/trainingslog/static/styles/$1
+
+	Alias /media/ /home/trainingslog/trainingslog/media/
+
+	WSGIScriptAlias / /home/trainingslog/trainingslog/wsgi.py
+
+	<Directory /home/trainingslog/trainingslog>
+	Order allow,deny
+	Allow from all
+	</Directory>
+
+</VirtualHost>
 ```
 4. Install trainingslog 
     Populate sql database and create superuser:  
