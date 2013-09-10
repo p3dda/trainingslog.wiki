@@ -1,1 +1,1 @@
-Welcome to the trainingslog wiki!
+[Installation instructions](https://github.com/p3dda/trainingslog/wiki/Installation)
