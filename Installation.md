@@ -1,6 +1,4 @@
-## Debian Wheezy 
-
-1. Install Dependencies:  
+1. Install Dependencies (Debian wheezy):  
     `apt-get install git python-django apache2 libapache2-mod-wsgi mysql-server python-dateutil python-mysqldb`
 2. Fetch trainingslog sources  
     `git clone https://github.com/p3dda/trainingslog.git`
@@ -54,3 +52,4 @@ GRANT ALL PRIVILEGES ON `trainingslog`.* TO 'tl_user'@'localhost' IDENTIFIED BY 
 4. Install trainingslog 
     Populate sql database and create superuser:  
     `python manage.py syncdb`
+
