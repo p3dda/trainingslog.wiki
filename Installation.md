@@ -55,4 +55,16 @@ GRANT ALL PRIVILEGES ON `trainingslog`.* TO 'tl_user'@'localhost' IDENTIFIED BY 
 
 7. Open your web browser and point it to your trainingslog URL. You should see a login form. Login with your superuser credentials defined in step 6 and proceed with the initial configuration.
 
-TODO: Garmin API Key, Facebook API Key
+8. Optional configuration in settings.py:
+    * Garmin API Key
+       If you want to use Garmin Communicator Plugin (integrated in trainingslog) for direct download of your recorded activities from your Garmin fitness device, you have to request a [Garmin API Key](http://developer.garmin.com/web-device/garmin-communicator-plugin/get-your-site-key/) and register it in `settings.py` as tuple with the corresponding domain. Multiple keys can be registered for multi-domain hosting:
+```
+GARMIN_KEYS = (('https://trainingslog.p3dda.net', '987bf2e...'),
+		('http://trainingslog.example.com', '2132e8...'))
+```
+    * Facebook APP ID
+        If you want to use the 'share on Facebook'-Button, you have to register a corresponding [Facebook App](https://developers.facebook.com/apps) for your trainingslog domains. Configure the generated App ID in `settings.py`:
+```
+FACEBOOK_APP_ID = "4393865..."
+```
+![Facebook App](https://raw.github.com/p3dda/trainingslog/master/doc/images/facebook_app.png)
